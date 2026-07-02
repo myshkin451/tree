@@ -1465,4 +1465,40 @@ describe('Tree Basic', () => {
     expect(scrollToSpy).not.toHaveBeenCalled();
     scrollToSpy.mockRestore();
   });
+
+  it('should not scroll to top when titleRender control focuses itself during mousedown', () => {
+    const data = Array.from({ length: 50 }, (_, index) => ({
+      key: String(index),
+      title: `Node ${index}`,
+    }));
+    const treeRef = React.createRef<any>();
+    const { container } = render(
+      <Tree
+        ref={treeRef}
+        treeData={data}
+        height={100}
+        itemHeight={20}
+        virtual
+        titleRender={node => (
+          <input
+            className="custom-input"
+            aria-label={`Node ${node.key} action`}
+            onMouseDown={event => {
+              event.preventDefault();
+              event.currentTarget.focus();
+            }}
+          />
+        )}
+      />,
+    );
+    const input = container.querySelector('.custom-input');
+    const scrollToSpy = jest.spyOn(treeRef.current, 'scrollTo');
+
+    fireEvent.mouseDown(input);
+    fireEvent.focus(input);
+    fireEvent.mouseUp(input);
+
+    expect(scrollToSpy).not.toHaveBeenCalled();
+    scrollToSpy.mockRestore();
+  });
 });

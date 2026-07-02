@@ -1071,6 +1071,10 @@ class Tree<TreeDataType extends DataNode | BasicDataNode = DataNode> extends Rea
     }
   };
 
+  onMouseDownCapture: React.MouseEventHandler<HTMLDivElement> = () => {
+    this.focusedByMouse = true;
+  };
+
   onMouseDown: React.MouseEventHandler<HTMLDivElement> = event => {
     this.focusedByMouse = true;
     const { onMouseDown } = this.props;
@@ -1538,6 +1542,7 @@ class Tree<TreeDataType extends DataNode | BasicDataNode = DataNode> extends Rea
             activeItem={this.getActiveItem()}
             onFocus={this.onFocus}
             onMouseDown={this.onMouseDown}
+            onMouseDownCapture={this.onMouseDownCapture}
             onBlur={this.onBlur}
             onKeyDown={this.onKeyDown}
             onActiveChange={this.onActiveChange}

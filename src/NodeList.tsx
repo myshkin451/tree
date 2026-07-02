@@ -84,6 +84,7 @@ interface NodeListProps<TreeDataType extends BasicDataNode> {
   onFocus?: React.FocusEventHandler<HTMLDivElement>;
   onBlur?: React.FocusEventHandler<HTMLDivElement>;
   onMouseDown?: React.MouseEventHandler<HTMLDivElement>;
+  onMouseDownCapture?: React.MouseEventHandler<HTMLDivElement>;
   onContextMenu?: React.MouseEventHandler<HTMLDivElement>;
   onScroll?: React.UIEventHandler<HTMLElement>;
   onActiveChange: (key: Key) => void;
@@ -146,6 +147,7 @@ const NodeList = React.forwardRef<NodeListRef, NodeListProps<any>>((props, ref) 
     onFocus,
     onBlur,
     onMouseDown,
+    onMouseDownCapture,
     onActiveChange,
 
     onListChangeStart,
@@ -295,6 +297,7 @@ const NodeList = React.forwardRef<NodeListRef, NodeListProps<any>>((props, ref) 
         onFocus={onFocus}
         onBlur={onBlur}
         onMouseDown={onMouseDown}
+        onMouseDownCapture={onMouseDownCapture}
         onVisibleChange={originList => {
           // The best match is using `fullList` - `originList` = `restList`
           // and check the `restList` to see if has the MOTION_KEY node
